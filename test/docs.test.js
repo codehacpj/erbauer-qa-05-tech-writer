@@ -19,10 +19,23 @@ test("Node quickstart sample executes cleanly", () => {
   const out = execFileSync("node", ["examples/quickstart.js"], { encoding: "utf8" });
   const parsed = JSON.parse(out);
   assert.equal(parsed.timeoutMs, 3000);
+  assert.equal(parsed.maxRetries, 5);
 });
 
 test("Python quickstart sample executes cleanly", () => {
   const out = execFileSync("python3", ["examples/quickstart.py"], { encoding: "utf8" });
   const parsed = JSON.parse(out);
   assert.equal(parsed.timeout_ms, 3000);
+  assert.equal(parsed.max_retries, 5);
+});
+
+test("docs describe maxRetries / max_retries", () => {
+  const api = fs.readFileSync(path.resolve("docs/api-reference.md"), "utf8");
+  assert.ok(api.includes("`maxRetries`"));
+  assert.ok(api.includes("`max_retries`"));
+  const row = api.split("\n").find((l) => l.includes("`maxRetries`"));
+  assert.match(row, /\|\s*`3`\s*\|/);
+  const quick = fs.readFileSync(path.resolve("docs/quickstart.md"), "utf8");
+  assert.match(quick, /retr(y|ies)/i);
+  assert.ok(quick.includes("./api-reference.md"));
 });
