@@ -1,0 +1,9 @@
+{
+  "name": "qa-05-sdk-docs",
+  "version": "2.4.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check sdk/node/client.js && node --check examples/quickstart.js && python3 -m py_compile sdk/python/client.py examples/quickstart.py"
+  }
+}
